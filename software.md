@@ -189,6 +189,31 @@ Each package is designed for both analysts and AI coding agents (Claude Code, Cu
     </div>
   </div>
 
+  <div class="pkg-item">
+    <div class="pkg-header">
+      <h3>AMZ AdLift</h3>
+      <span class="pkg-subtitle">Amazon Paid-to-Organic Incrementality &amp; 2026 Listing Auditor</span>
+    </div>
+    <p class="pkg-desc">
+      Local-first Python package, CLI, and FastMCP server that joins exported Seller Central Brand Analytics Search Query Performance (SQP), Amazon Ads Search Term (CSV/XLSX), and keyword rank files to isolate pure organic demand from PPC cannibalization&mdash;no OAuth or cloud uploads required.
+    </p>
+    <ul class="pkg-tiers">
+      <li><strong>Open-Core (<code>amz-adlift</code>, MIT):</strong> Multi-format US/UK/EU CSV &amp; XLSX parsers, pure organic funnel isolation, 4-quadrant diagnostic classifier, causal iROAS/LTV economics, pre-test MDE/SCM/Trimmed Match experiment tools, July 2026 COSMO listing linter, Buy Box &amp; SQP funnel bottleneck guardrails, AMC SQL templates, and white-label HTML/PDF reports.</li>
+      <li><strong>Pro (<code>amz-adlift-pro</code>, Commercial):</strong> Compiled Cython engine for asymmetric velocity-to-rank elasticity with 90% CIs, walk-forward backtesting, 21-day bid-cut simulation, LTV-calibrated &amp; causal-prior-anchored KKT water-filling budget allocation, and upload-ready Seller Central Bulk Operations <code>.xlsx</code> bid updates.</li>
+    </ul>
+    <div class="pkg-cmd">
+      pip install amz-adlift<br>
+      npx skills add flovv/amz-adlift
+    </div>
+    <div class="pkg-links">
+      <a href="https://flovv.github.io/amz-adlift/">Documentation</a>
+      <a href="https://github.com/flovv/amz-adlift">GitHub</a>
+      <a href="https://pypi.org/project/amz-adlift/">PyPI</a>
+      <a href="https://skills.sh/flovv/amz-adlift/amz-adlift">Agent Skill (skills.sh)</a>
+      <a href="https://buy.polar.sh/polar_cl_Z5M3rAZvxaZs0uflpYT6kB9PnQKliyOEVNNNH3NVEaR">Pro License</a>
+    </div>
+  </div>
+
 </div>
 
 <div class="licensing-box">
