@@ -192,14 +192,14 @@ Each package is designed for both analysts and AI coding agents (Claude Code, Cu
   <div class="pkg-item">
     <div class="pkg-header">
       <h3>AMZ AdLift</h3>
-      <span class="pkg-subtitle">Amazon Paid-to-Organic Incrementality &amp; 2026 Listing Auditor</span>
+      <span class="pkg-subtitle">Amazon Paid vs. Organic Search Auditor</span>
     </div>
     <p class="pkg-desc">
-      Local-first Python package, CLI, and FastMCP server that joins exported Seller Central Brand Analytics Search Query Performance (SQP), Amazon Ads Search Term (CSV/XLSX), and keyword rank files to isolate pure organic demand from PPC cannibalization&mdash;no OAuth or cloud uploads required.
+      Separates incremental Amazon PPC lift from organic cannibalization using exported Seller Central Search Query Performance (SQP), Ads, and keyword rank files. Runs locally with no API credentials or cloud uploads.
     </p>
     <ul class="pkg-tiers">
-      <li><strong>Open-Core (<code>amz-adlift</code>, MIT):</strong> Multi-format US/UK/EU CSV &amp; XLSX parsers, pure organic funnel isolation, 4-quadrant diagnostic classifier, causal iROAS/LTV economics, pre-test MDE/SCM/Trimmed Match experiment tools, July 2026 COSMO listing linter, Buy Box &amp; SQP funnel bottleneck guardrails, AMC SQL templates, and white-label HTML/PDF reports.</li>
-      <li><strong>Pro (<code>amz-adlift-pro</code>, Commercial):</strong> Compiled Cython engine for asymmetric velocity-to-rank elasticity with 90% CIs, walk-forward backtesting, 21-day bid-cut simulation, LTV-calibrated &amp; causal-prior-anchored KKT water-filling budget allocation, and upload-ready Seller Central Bulk Operations <code>.xlsx</code> bid updates.</li>
+      <li><strong>Open-Core (<code>amz-adlift</code>, MIT):</strong> Multi-format Seller Central CSV/XLSX parsers, organic vs. paid order isolation, 4-quadrant keyword diagnostics, iROAS/LTV checks, 2026 listing linter, and HTML/PDF reports.</li>
+      <li><strong>Pro (<code>amz-adlift-pro</code>, Commercial):</strong> Rank elasticity modeling, 21-day bid-cut simulations, weekly budget reallocation, and upload-ready Amazon Ads Bulk Operations <code>.xlsx</code> bid updates.</li>
     </ul>
     <div class="pkg-cmd">
       pip install amz-adlift<br>
