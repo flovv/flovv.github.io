@@ -36,13 +36,12 @@ footer-links:
 # You can find your shortname on the Settings page of your Disqus account
 disqus:
 
-# Enter your Google Analytics web tracking code (e.g. UA-2110908-2) to activate tracking
-#google_analytics: UA-6221788-1
-google_analytics: UA-6221788-3
+# Enter your Google Analytics measurement ID (GA4) to activate tracking
+google_analytics: G-M0J4SSW8NW
 
-# Your website URL (e.g. http://barryclark.github.io or http://www.barryclark.co)
+# Your website URL (e.g. https://barryclark.github.io or https://www.barryclark.co)
 # Used for Sitemap.xml and your RSS feed
-url: http://flovv.github.io
+url: https://flovv.github.io
 
 # If you're hosting your site at a Project repository on GitHub pages
 # (http://yourusername.github.io/repository-name)
@@ -77,7 +76,7 @@ sass:
   style: :expanded # You might prefer to minify using :compressed
 
 # Use the following plug-ins
-gems:
+plugins:
   - jekyll-sitemap # Create a sitemap using the official Jekyll sitemap gem
 
 # Exclude these files from your production _site
@@ -87,3 +86,5 @@ exclude:
     - LICENSE
     - README.md
     - CNAME
+    - _Rmd
+    - rmd2md.r

@@ -9,13 +9,12 @@ node_modules
 package.json
 .claude/settings.local.json
 nul
+.Rhistory
 /paper
 /.claude
 Screenshot 2026-01-30 104844.png
 /tmp
 runR.R
-/.claude
-/.claude/skills
 /scripts
 _out/2026-02-22-the-click-through-rate.md
 /linkedIn

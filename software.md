@@ -222,3 +222,47 @@ Each package is designed for both analysts and AI coding agents (Claude Code, Cu
     Open-core packages are free under MIT/Apache licenses on PyPI. Commercial Pro extensions are distributed via <a href="https://polar.sh/spotlift">Polar.sh</a> as pre-compiled native binary wheels or licensed toolkits with instant license key delivery and a 14-day refund policy. For support or licensing inquiries: <a href="mailto:teschner@gmail.com">teschner@gmail.com</a>.
   </p>
 </div>
+
+<div id="web-apps" class="pkg-list" style="margin-top: 40px;">
+  <h2>Web Apps &amp; Experiments</h2>
+  <p class="pkg-desc">Smaller interactive web apps and prototypes built with AI coding tools.</p>
+
+  <div class="pkg-item">
+    <div class="pkg-header">
+      <h3>Mathe mit Euli</h3>
+      <span class="pkg-subtitle">Custom Math Training App (German)</span>
+    </div>
+    <p class="pkg-desc">
+      Custom-made math practice app built for my 8-year-old.
+    </p>
+    <div class="pkg-links">
+      <a href="https://mathe-mit-euli-748540412884.us-west1.run.app">Open App</a>
+    </div>
+  </div>
+
+  <div class="pkg-item">
+    <div class="pkg-header">
+      <h3>IdeaSpark</h3>
+      <span class="pkg-subtitle">AI-Supported Idea Scratchpad</span>
+    </div>
+    <p class="pkg-desc">
+      An AI-supported scratchpad to capture, organize, and develop your own ideas.
+    </p>
+    <div class="pkg-links">
+      <a href="https://ideaspark-748540412884.us-west1.run.app">Open App</a>
+    </div>
+  </div>
+
+  <div class="pkg-item">
+    <div class="pkg-header">
+      <h3>Gas Price Simulator</h3>
+      <span class="pkg-subtitle">2026 German Fuel Pricing Policy Simulation</span>
+    </div>
+    <p class="pkg-desc">
+      Interactive simulation evaluating the 2026 German policy change allowing gas stations to increase prices only once per day.
+    </p>
+    <div class="pkg-links">
+      <a href="https://gas-price-dynamics-simulator-748540412884.us-west1.run.app">Try it out</a>
+    </div>
+  </div>
+</div>

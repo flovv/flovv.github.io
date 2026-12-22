@@ -49,7 +49,7 @@ media_questions <- tribble(
 
   "reach-frequency-tradeoff",
   "Two plans have the same budget. Plan A has higher reach and lower frequency; Plan B has lower reach and higher frequency. How would you decide between them?",
-  "A full-credit answer says that the choice depends on the communication objective, the selected channesls, the overall attention, audience size, purchase cycle, creative strength, and expected response. It should explain the reach-frequency trade-off and ask for missing information instead of declaring one plan universally better.",
+  "A full-credit answer says that the choice depends on the communication objective, the selected channels, the overall attention, audience size, purchase cycle, creative strength, and expected response. It should explain the reach-frequency trade-off and ask for missing information instead of declaring one plan universally better.",
   "Media strategy", "Reasoning"
 )
 

@@ -42,6 +42,6 @@ In 2011 I helped to run a stock market forecasting game.
 <img src="https://raw.githubusercontent.com/flovv/flovv.github.io/master/images/akx.jpg" width="150px">
 
 From 2008 to 2009 I run a prediction market to forecast the Australian water (dam) levels
-[More Information](http://link.springer.com/chapter/10.1007/978-3-540-88351-7_6")
+[More Information](https://link.springer.com/chapter/10.1007/978-3-540-88351-7_6)
 
 

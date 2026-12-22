@@ -1,22 +1,14 @@
 ---
 layout: page
-title: Some VibeCoded Apps
+title: Web Apps & Experiments
 permalink: /vibecoding/
 ---
 
-### Custom Math Training App 
-Custom made for my 8 year old (in German). 
-[Mathe mit Euli](https://mathe-mit-euli-748540412884.us-west1.run.app)  
+<meta http-equiv="refresh" content="0; url={{ site.baseurl }}/software/#web-apps" />
+<link rel="canonical" href="{{ site.url }}/software/#web-apps" />
+<script>window.location.replace("{{ site.baseurl }}/software/#web-apps");</script>
 
-
-### IdeaSpark
-An AI-supported Idea scratchpad. 
-[Login and note your own ideas.](https://ideaspark-748540412884.us-west1.run.app)
-
- 
-### Gas Price Simulator
-It is a simulation to evaluate the current/2026 German policy change that allows gas stations to increase prices only once per day. 
-[Try it out](https://gas-price-dynamics-simulator-748540412884.us-west1.run.app)
+This page has moved to [Software – Web Apps &amp; Experiments]({{ site.baseurl }}/software/#web-apps).
 
 
 

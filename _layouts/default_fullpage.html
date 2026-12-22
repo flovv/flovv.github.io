@@ -3,11 +3,15 @@
   <head>
     <title>{% if page.title %}{{ page.title }} – {% endif %}{{ site.name }} – {{ site.description }}</title>
 
-    {% include meta.html %}
+	  <!-- Google Tag Manager -->
+		<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+		'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-NSQTJ55');</script>
+	  <!-- End Google Tag Manager -->
 
-    <!--[if lt IE 9]>
-      <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-    <![endif]-->
+    {% include meta.html %}
 
     <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
     <link rel="alternate" type="application/rss+xml" title="{{ site.name }} - {{ site.description }}" href="{{ site.baseurl }}/feed.xml" />
@@ -24,6 +28,11 @@
   </head>
 
   <body onload='addElements(); addListeners();'>
+	  <!-- Google Tag Manager (noscript) -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NSQTJ55"
+		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+	  <!-- End Google Tag Manager (noscript) -->
+
     <div class="wrapper-masthead">
       <div class="container">
         <header class="masthead clearfix">
@@ -36,44 +45,23 @@
 
           <nav>
             <a href="{{ site.baseurl }}/">Blog</a>
-			 <a href="{{ site.baseurl }}/research">Research</a>
-			  <a href="{{ site.baseurl }}/projects">Projects</a>
+            <a href="{{ site.baseurl }}/software">Software</a>
+            <a href="{{ site.baseurl }}/research">Research</a>
+            <a href="{{ site.baseurl }}/projects">Projects</a>
             <a href="{{ site.baseurl }}/about">About</a>
           </nav>
         </header>
       </div>
     </div>
 
-
-
-	
-<div id="main-content-container" style="height=600px;">
+    <div id="main-content-container" style="height: 600px;">
       <div id="visualization-container">
       </div>
-</div>
-	
-	<div id="main" role="main" class="container" style="position:relative; margin-top: 700px; ">
+    </div>
 
-	<article class="page">
-		  <div class="entry">
-			I am a data scientist at the media agency Havas / DBi (<a href="http://www.havasmedia.de">www.havasmedia.de</a> / <a href="http://www.dbi.io">www.dbi.io</a>).
-			<h2> Contact me </h2>
-
-			<a href="mailto:teschner@gmail.com">teschner@gmail.com</a>
-			
-
-			<h2> Sites to follow </h2>
-			<a href="http://www.predictwise.com">www.predictwise.com</a> <br><br>
-			<a href="http://www.decisionsciencenews.com">www.decisionsciencenews.com</a> <br><br>
-			
-			<a href="http://www.r-bloggers.com">www.r-bloggers.com</a> <br><br>
-
-			<a href="http://www.adcontrarian.blogspot.dem">www.adcontrarian.blogspot.de</a> <br><br>
-			<a href="http://www.r-users.comm">www.r-users.com</a> <br><br>
-			<a href="http://www.targetingdaten.de">www.targetingdaten.de</a> <br><br>
-		</div>
-	</div>
-</div>
+    <div id="main" role="main" class="container" style="position:relative; margin-top: 700px;">
+      {{ content }}
+    </div>
 	
 	
 	
