@@ -5,7 +5,7 @@
 }
 
 
-div div {
+#visualization-container div {
     color: black;
 }
 
@@ -26,11 +26,11 @@ div div {
     font-size: 8pt;
 }
 
-h1 {
+#visualization-container h1 {
     float: left;
 }
 
-h4 {
+#visualization-container h4 {
     color: #666666;
     font-family: 'Varela Round', sans-serif;
     font-size: 12pt;

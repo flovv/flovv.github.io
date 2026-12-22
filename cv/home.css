@@ -23,7 +23,7 @@
 	background-color: darkgreen !important;
 }
 
-div {
+#visualization-container {
 	font-family: 'Varela Round', sans-serif;
 	color: #666666;
 }
