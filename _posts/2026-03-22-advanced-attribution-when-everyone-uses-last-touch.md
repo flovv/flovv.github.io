@@ -1,5 +1,7 @@
 ---
 title: 'Why Advanced Attribution Matters More When Everyone Else Uses Last Touch'
+description: How market-wide reliance on last-touch attribution distorts ad auctions and creates an edge for advertisers measuring true incrementality.
+image: /images/advanced-attribution-cover_0.jpg
 author: "flovv"
 layout: post
 published: true

@@ -1,5 +1,7 @@
 ---
 title: 'When Targeting Gets Too Narrow: A Break-Even Lens for selecting Audience Segments'
+description: How to calculate the break-even lift multiplier before paying higher CPMs and data fees for narrow audience targeting segments.
+image: /figures/post32/targeting-break-even.png
 author: "flovv"
 layout: post
 published: true

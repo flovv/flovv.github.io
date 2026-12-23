@@ -1,0 +1,158 @@
+{% assign sd_url = page.url | replace: 'index.html', '' | prepend: site.baseurl | prepend: site.url %}
+{% if page.description %}
+  {% assign sd_desc = page.description | strip_html | strip_newlines | normalize_whitespace | truncate: 200 %}
+{% elsif page.excerpt %}
+  {% assign sd_desc = page.excerpt | strip_html | strip_newlines | normalize_whitespace | truncate: 200 %}
+{% else %}
+  {% assign sd_desc = site.description %}
+{% endif %}
+{% if page.image %}
+  {% if page.image contains '://' %}
+    {% assign sd_image = page.image %}
+  {% else %}
+    {% assign sd_image = page.image | prepend: site.baseurl | prepend: site.url %}
+  {% endif %}
+{% else %}
+  {% assign sd_image = site.url | append: '/images/avatar.jpg' %}
+{% endif %}
+
+{% if page.layout == 'post' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ sd_desc | jsonify }},
+  "image": {{ sd_image | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "url": {{ sd_url | jsonify }},
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ sd_url | jsonify }}
+  },
+  "author": {
+    "@type": "Person",
+    "name": {{ site.name | jsonify }},
+    "url": {{ site.url | jsonify }}
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": {{ site.name | jsonify }},
+    "url": {{ site.url | jsonify }}
+  }{% if page.tags and page.tags.size > 0 %},
+  "keywords": {{ page.tags | join: ", " | jsonify }}{% endif %}
+}
+</script>
+{% elsif page.url == '/software/' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Open-Core AdTech & Advertising Measurement Python Packages",
+  "url": {{ sd_url | jsonify }},
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "SoftwareApplication",
+        "name": "SpotLift",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Cross-platform",
+        "programmingLanguage": "Python",
+        "url": "https://flovv.github.io/spotlift/",
+        "description": "Linear TV and omnichannel attribution measuring immediate web and sales lift against minute-level GA4 and Amazon Marketing Cloud conversions."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "SoftwareApplication",
+        "name": "DV360 BidKit",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Cross-platform",
+        "programmingLanguage": "Python",
+        "url": "https://flovv.github.io/dv360-bidkit/",
+        "description": "Custom bidding DSL linter, local simulator, and empirical attention dwell bidding engine for Google Display & Video 360."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "SoftwareApplication",
+        "name": "TubeSentry",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Cross-platform",
+        "programmingLanguage": "Python",
+        "url": "https://flovv.github.io/tubesentry/",
+        "description": "YouTube, Performance Max, and DV360 placement auditor detecting Made for Kids inventory, passive audio streams, and spend waste."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "SoftwareApplication",
+        "name": "Ad Sentry",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Cross-platform",
+        "programmingLanguage": "Python",
+        "url": "https://flovv.github.io/ad-sentry/",
+        "description": "Google Performance Max, Demand Gen, and Meta Advantage+ campaign auditor with Google Meridian and PyMC-Marketing MMM export bridge."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "SoftwareApplication",
+        "name": "AMZ AdLift",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Cross-platform",
+        "programmingLanguage": "Python",
+        "url": "https://flovv.github.io/amz-adlift/",
+        "description": "Local Amazon Paid vs. Organic search auditor separating incremental PPC lift from organic cannibalization using Seller Central SQP exports."
+      }
+    }
+  ]
+}
+</script>
+{% elsif page.url == '/' or page.url == '/about/' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": {{ site.name | jsonify }},
+      "url": {{ site.url | jsonify }},
+      "description": {{ site.description | jsonify }}
+    },
+    {
+      "@type": "Person",
+      "name": {{ site.name | jsonify }},
+      "url": {{ site.url | jsonify }},
+      "image": {{ sd_image | jsonify }},
+      "jobTitle": "Data Scientist",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Havas Media / CSA"
+      },
+      "sameAs": [
+        "https://github.com/flovv"
+      ],
+      "knowsAbout": [
+        "Marketing Science",
+        "Advertising Measurement",
+        "AdTech",
+        "Attribution Modeling",
+        "Experimentation",
+        "Prediction Markets"
+      ]
+    }
+  ]
+}
+</script>
+{% endif %}

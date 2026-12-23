@@ -1,5 +1,7 @@
-﻿---
+---
 title: 'Test & Roll: Why Smaller A/B Tests Can Make More Money'
+description: How Feit and Berman's Test & Roll framework sizes marketing A/B tests for expected profit instead of statistical power, plus an interactive Shiny app.
+image: /images/linkedin-cover-test-roll_0.jpg
 author: "flovv"
 layout: post
 published: true

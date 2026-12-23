@@ -1,11 +1,12 @@
 ---
 layout: default
+description: Florian Teschner — Marketing Science, AdTech measurement, attribution, experimentation, and open-core Python tools for analysts and AI agents.
 ---
 
 <div class="posts">
   {% for post in site.posts %}
     <article class="post">
-      <div class="date">{{ post.date | date: "%B %d, %Y" }}</div>
+      <div class="date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %d, %Y" }}</time></div>
       <h2><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h2>
       
 <!--

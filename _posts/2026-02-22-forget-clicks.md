@@ -1,5 +1,7 @@
 ---
 title: 'Forget Clicks: Why CTR Is a Terrible Metric for Ad Effectiveness'
+description: Empirical evidence and R simulations showing why click-through rate (CTR) is a biased proxy for conversions and ad effectiveness.
+image: /figures/post34/ctr-bias.png
 author: "flovv"
 layout: post
 published: true

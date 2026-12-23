@@ -1,5 +1,7 @@
 ---
 title: 'Associated Keywords: The Missed Opportunity in Search Advertising'
+description: Why associated search keywords searched 50–80 days before purchase deliver strong conversion probability at a fraction of brand and category CPCs.
+image: /figures/post33/keyword-gap.png
 author: "flovv"
 layout: post
 published: true

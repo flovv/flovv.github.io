@@ -2,6 +2,7 @@
 layout: page
 title: Software
 permalink: /software/
+description: Open-core Python packages and AI agent skills for advertising measurement, TV attribution, DV360 custom bidding, YouTube/PMax auditing, and Amazon PPC lift.
 ---
 
 <style>

@@ -2,6 +2,7 @@
 layout: page
 title: Research & Publications
 permalink: /research/
+description: Peer-reviewed journal articles, monograph, and conference proceedings by Florian Teschner on prediction markets, crowdsourcing, collective intelligence, and advertising.
 ---
 
 

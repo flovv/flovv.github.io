@@ -1,10 +1,11 @@
 ---
 layout: post
 title: 'When AdTech Misrepresent Their Own A/B Tests'
+description: How major ad platforms miscommunicate A/B testing methods and inflate reported ad lift—insights from IJRM research for marketing practitioners.
 author: "flovv"
 published: true
 status: publish
-tags: A/B testing, statistics, advertising platforms
+tags: [A/B testing, statistics, advertising platforms]
 draft: no
 ---
 

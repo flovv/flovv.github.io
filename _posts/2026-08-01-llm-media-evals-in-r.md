@@ -1,5 +1,6 @@
 ---
 title: 'Evaluating LLMs/AI for Media Planning in R'
+description: Building a media-planning LLM evaluation in R with vitals and lessons from the Havas AI Media Quality Index (HAI-Q) benchmark for Germany.
 author: "flovv"
 layout: post
 published: true

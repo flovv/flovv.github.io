@@ -214,7 +214,16 @@ table, th, td {
   font-family: $helveticaNeue;
   font-weight: 300;
   font-size: 28px;
+  line-height: 1.7;
   letter-spacing: 1px;
+
+  a {
+    color: inherit;
+  }
+
+  @include mobile {
+    line-height: 1.4;
+  }
 }
 
 .site-description {

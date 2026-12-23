@@ -2,6 +2,7 @@
 layout: page
 title: Web Apps & Experiments
 permalink: /vibecoding/
+noindex: true
 ---
 
 <meta http-equiv="refresh" content="0; url={{ site.baseurl }}/software/#web-apps" />

@@ -1,10 +1,11 @@
 ---
 layout: post
 title: 'Do Loyalty Programs Actually Create Loyalty?'
+description: Revisiting Byron Sharp's classic 1997 study on loyalty programs and repeat-purchase behavior—and what marketing practitioners should take away today.
 author: "flovv"
 published: true
 status: publish
-tags: marketing, advertising, research
+tags: [marketing, advertising, research]
 draft: no
 ---
 

@@ -1,5 +1,7 @@
 ---
 title: 'The Limits of AI: Why Automated Optimization (often) Fails in Smaller Markets'
+description: Why sparse conversion feedback breaks automated ad optimization and personalization in smaller markets—demonstrated with R simulations.
+image: /figures/post35/sample-size-complexity.png
 author: "flovv"
 layout: post
 published: true
