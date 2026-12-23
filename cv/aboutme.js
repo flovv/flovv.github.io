@@ -27,37 +27,24 @@ var addElements = function() {
         		}
             }
     	}
+    	var vizHeight = distanceFromTop + alignHeight + 16;
+    	$('#visualization-container').css('height', vizHeight + 'px');
+    	$('#main-content-container').css('height', (vizHeight + 25) + 'px');
     	//add something here to automatically add 2016 and 2017 JUST IN CASE YOU FORGET heh
 };
 
 var websiteText;
 websiteText = "<h4>About me</h4>";
 websiteText += "<div id='duration'><i>Dec 2015 - present</i></div>";
-websiteText += "Mouse-over for more information";
+websiteText += "Hover or tap a bar for more information";
 
 function addDefaultText() {
     $("#bubble").html(websiteText);
 }
 
-function addListeners() {
-    addDefaultText();
-    $( window ).resize(function() {
-        //go through the divs and set the innerhtml to nothing if it's too big
-    });
-	$(".me, .college, .hs, .work, .adult").bind({
-	    click: function(event) {
-	      switch(event.target.id) {
-	          case "dcd":
-	              window.open('http://dcd15.de/', '_blank');
-	              break;
-
-	          default:
-	              //
-	      }  
-	    },
-	    mouseover: function(event) {
-	        var string;
-            switch(event.target.id) {
+function showBubble(id) {
+    var string;
+    switch(id) {
 			    case "website":
                     string = "<h4>flovv.github.io</h4>";
                     string += "<div id='duration'><i>Feb 2014 - present</i></div>";
@@ -65,6 +52,7 @@ function addListeners() {
                     $("#bubble").html(string);
                     break;
 				case "kids":
+				case "Kids":
 					string = "<h4>Kids!</h4>";
 					string += "<div id='duration'><i>Feb 2018 - present</i></div>";
 					string += "Big Family Project";
@@ -244,8 +232,26 @@ function addListeners() {
                     string += "juvenile play time :)";
                     $("#bubble").html(string);
                     break;					
-                   }
-	        }
+    }
+}
+
+function addListeners() {
+    addDefaultText();
+    $( window ).resize(function() {
+        //go through the divs and set the innerhtml to nothing if it's too big
+    });
+	$(".me, .college, .hs, .work, .adult").bind({
+	    click: function(event) {
+	      var id = $(this).attr('id') || event.target.id;
+	      showBubble(id);
+	      if (id === "dcd") {
+	          window.open('http://dcd15.de/', '_blank');
+	      }
+	    },
+	    mouseover: function(event) {
+	      var id = $(this).attr('id') || event.target.id;
+	      showBubble(id);
+	    }
 	});
 }
 

@@ -77,7 +77,7 @@
 .work, .me, .college, .hs, .adult, .timeline {
 	border-radius: 5px;
 	color: black;
-	cursor: default;
+	cursor: pointer;
 	font-family: 'Varela Round', sans-serif;
 	font-size: 9pt;
 	height: 14px;
@@ -87,6 +87,10 @@
 	text-transform: uppercase;
 	white-space: nowrap;
 	z-index: 100;
+}
+
+.timeline {
+	cursor: default;
 }
 
 .header-outer {
