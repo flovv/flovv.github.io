@@ -1,7 +1,7 @@
 var addElements = function() {
 
         var distanceFromTop = 0;
-        $('#visualization-container').append('<div id="bubble" class="bubble"></div>');
+        $('#visualization-container').before('<div id="bubble" class="bubble"></div>');
     	for (var i = 0; i < aboutMe.length; i++) {
     		$('#visualization-container').append('<div id="' + idName(i) + '">' + innerHTML(i) + '</div>');
     		var currentElement = document.getElementById(idName(i));
@@ -29,7 +29,6 @@ var addElements = function() {
     	}
     	var vizHeight = distanceFromTop + alignHeight + 16;
     	$('#visualization-container').css('height', vizHeight + 'px');
-    	$('#main-content-container').css('height', (vizHeight + 25) + 'px');
     	//add something here to automatically add 2016 and 2017 JUST IN CASE YOU FORGET heh
 };
 
