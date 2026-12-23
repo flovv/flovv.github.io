@@ -52,27 +52,32 @@
       </div>
     </div>
 
-    <section class="cv3d-section" aria-label="Interactive 3D career timeline">
+    <section class="cv3d-section" aria-label="Interactive career timeline">
       <div class="cv3d-toolbar">
         <div class="cv3d-btn-group" role="group" aria-label="Filter by track">
-          <button type="button" class="cv3d-btn is-active" data-cv3d-track="all">All Tracks</button>
+          <button type="button" class="cv3d-btn is-active" data-cv3d-track="all">All</button>
           <button type="button" class="cv3d-btn" data-cv3d-track="projects"><span class="cv3d-dot" style="background:#0ea5e9"></span>Projects</button>
           <button type="button" class="cv3d-btn" data-cv3d-track="work"><span class="cv3d-dot" style="background:#f43f5e"></span>Work</button>
           <button type="button" class="cv3d-btn" data-cv3d-track="education"><span class="cv3d-dot" style="background:#10b981"></span>Education</button>
           <button type="button" class="cv3d-btn" data-cv3d-track="stack"><span class="cv3d-dot" style="background:#8b5cf6"></span>Stack</button>
         </div>
-        <div class="cv3d-btn-group" role="group" aria-label="Jump to era">
-          <button type="button" class="cv3d-btn" data-cv3d-era="early">2005–2013</button>
-          <button type="button" class="cv3d-btn" data-cv3d-era="mid">2014–2020</button>
+        <div class="cv3d-btn-group" id="cv3d-era-group" role="group" aria-label="Jump to era and view mode">
           <button type="button" class="cv3d-btn" data-cv3d-era="recent">2021–2026</button>
-          <button type="button" class="cv3d-btn" data-cv3d-era="reset">Reset</button>
+          <button type="button" class="cv3d-btn" data-cv3d-era="mid">2014–2020</button>
+          <button type="button" class="cv3d-btn" data-cv3d-era="early">2005–2013</button>
+          <span class="cv3d-mode-toggle" role="group" aria-label="View mode">
+            <button type="button" class="cv3d-btn" data-cv3d-mode="list">Timeline</button>
+            <button type="button" class="cv3d-btn" data-cv3d-mode="3d">3D</button>
+          </span>
         </div>
       </div>
 
-      <div class="cv3d-stage">
+      <div id="cv3d-stage" class="cv3d-stage" hidden>
         <div id="cv3d-card" class="cv3d-card" aria-live="polite"></div>
         <div id="cv3d-canvas-wrap"></div>
       </div>
+
+      <div id="cv2d-list" class="cv2d-list" hidden></div>
     </section>
 
     <div id="main" role="main" class="container">

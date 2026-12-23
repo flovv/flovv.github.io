@@ -56,34 +56,41 @@ const ITEMS = [
   { id: 'agents', track: 'stack', lane: 3, label: 'LLMs & Agents', title: 'LLMs, Evals & Agent Tooling', period: '2024 – Present', start: 2024.0, end: 2026.95, desc: 'HAI-Q media benchmarks, MCP servers, and skills.sh agent workflows.' }
 ];
 
+const TRACK_MAP = {};
+TRACKS.forEach((t) => { TRACK_MAP[t.id] = t; });
+
 function yearToX(year) {
   return ((year - START_YEAR) / SPAN_YEARS - 0.5) * WORLD_WIDTH;
 }
 
-function makeLabelTexture(text, bgHex) {
+// Match texture aspect ratio to the 3D bar's actual (width / depth) so text is never stretched
+function makeLabelTexture(text, bgHex, worldWidth, worldDepth) {
+  const aspect = Math.max(1.2, worldWidth / worldDepth);
+  const canvasH = 64;
+  const canvasW = Math.min(2048, Math.max(128, Math.round(canvasH * aspect)));
+
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 96;
+  canvas.width = canvasW;
+  canvas.height = canvasH;
   const ctx = canvas.getContext('2d');
 
   ctx.fillStyle = bgHex;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillRect(0, 0, canvasW, canvasH);
 
-  // Subtle top highlight
-  const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+  const grad = ctx.createLinearGradient(0, 0, 0, canvasH);
   grad.addColorStop(0, 'rgba(255,255,255,0.22)');
   grad.addColorStop(1, 'rgba(0,0,0,0.06)');
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillRect(0, 0, canvasW, canvasH);
 
   ctx.fillStyle = '#ffffff';
-  ctx.font = '600 36px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.font = '600 30px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'center';
-  ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 1, canvas.width - 28);
+  ctx.fillText(text, canvasW / 2, canvasH / 2 + 1, canvasW - 20);
 
   const tex = new THREE.CanvasTexture(canvas);
-  tex.anisotropy = 4;
+  tex.anisotropy = 8;
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
@@ -118,26 +125,144 @@ function makeTrackLabelTexture(text, colorHex) {
   return tex;
 }
 
-function initCV3D() {
+function renderListView(container, trackFilter, eraFilter) {
+  const filtered = ITEMS
+    .filter((item) => {
+      if (trackFilter !== 'all' && item.track !== trackFilter) return false;
+      if (eraFilter === 'early' && item.start > 2013.99) return false;
+      if (eraFilter === 'mid' && (item.end < 2014 || item.start > 2020.99)) return false;
+      if (eraFilter === 'recent' && item.end < 2021) return false;
+      return true;
+    })
+    .slice()
+    .sort((a, b) => (b.end - a.end) || (b.start - a.start));
+
+  if (!filtered.length) {
+    container.innerHTML = '<div class="cv2d-empty">No entries in this filter.</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map((item) => {
+    const track = TRACK_MAP[item.track];
+    const linkHtml = item.url
+      ? ' <a class="cv3d-card-link" href="' + item.url + '"' + (item.url.startsWith('http') ? ' target="_blank" rel="noopener"' : '') + '>Explore &rarr;</a>'
+      : '';
+    return (
+      '<div class="cv2d-item" style="--track-color:' + track.hex + '">' +
+        '<div class="cv2d-meta">' +
+          '<span class="cv2d-badge"><span class="cv3d-dot" style="background:' + track.hex + '"></span>' + track.label + '</span>' +
+          '<span class="cv2d-period">' + item.period + '</span>' +
+        '</div>' +
+        '<div class="cv2d-title">' + item.title + '</div>' +
+        '<div class="cv2d-desc">' + item.desc + linkHtml + '</div>' +
+      '</div>'
+    );
+  }).join('');
+}
+
+function initCV() {
+  const stage3D = document.getElementById('cv3d-stage');
   const mount = document.getElementById('cv3d-canvas-wrap');
   const card = document.getElementById('cv3d-card');
-  if (!mount || !card) return;
+  const listWrap = document.getElementById('cv2d-list');
+  const eraGroup = document.getElementById('cv3d-era-group');
+  if (!stage3D || !mount || !card || !listWrap) return;
 
+  let activeTrack = 'all';
+  let activeEra = 'all';
+  let currentMode = window.innerWidth <= 768 ? 'list' : '3d';
+  let sceneInitialized = false;
+  let threeApi = null;
+
+  function syncButtons() {
+    document.querySelectorAll('[data-cv3d-track]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.getAttribute('data-cv3d-track') === activeTrack);
+    });
+    document.querySelectorAll('[data-cv3d-mode]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.getAttribute('data-cv3d-mode') === currentMode);
+    });
+    document.querySelectorAll('[data-cv3d-era]').forEach((btn) => {
+      const era = btn.getAttribute('data-cv3d-era');
+      btn.classList.toggle('is-active', currentMode === 'list' && era === activeEra && era !== 'reset');
+    });
+  }
+
+  function setMode(mode) {
+    currentMode = mode;
+    const is3D = mode === '3d';
+    stage3D.hidden = !is3D;
+    listWrap.hidden = is3D;
+    if (eraGroup) eraGroup.classList.toggle('is-list-mode', !is3D);
+
+    if (is3D) {
+      if (!sceneInitialized) {
+        threeApi = initThreeScene(mount, card);
+        sceneInitialized = true;
+      }
+      if (threeApi) {
+        threeApi.resize();
+        threeApi.applyTrackFilter(activeTrack);
+      }
+    } else {
+      renderListView(listWrap, activeTrack, activeEra);
+    }
+    syncButtons();
+  }
+
+  document.querySelectorAll('[data-cv3d-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setMode(btn.getAttribute('data-cv3d-mode'));
+    });
+  });
+
+  document.querySelectorAll('[data-cv3d-track]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeTrack = btn.getAttribute('data-cv3d-track');
+      if (currentMode === '3d' && threeApi) {
+        threeApi.applyTrackFilter(activeTrack);
+      } else {
+        renderListView(listWrap, activeTrack, activeEra);
+      }
+      syncButtons();
+    });
+  });
+
+  document.querySelectorAll('[data-cv3d-era]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const era = btn.getAttribute('data-cv3d-era');
+      if (era === 'reset') {
+        activeTrack = 'all';
+        activeEra = 'all';
+      } else {
+        activeEra = (activeEra === era && currentMode === 'list') ? 'all' : era;
+      }
+      if (currentMode === '3d' && threeApi) {
+        threeApi.flyToEra(era);
+      } else {
+        renderListView(listWrap, activeTrack, activeEra);
+      }
+      syncButtons();
+    });
+  });
+
+  setMode(currentMode);
+}
+
+function initThreeScene(mount, card) {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   } catch (e) {
-    mount.innerHTML = '<div class="cv3d-fallback">WebGL is not available in this browser.</div>';
-    return;
+    mount.innerHTML = '<div class="cv3d-fallback">WebGL is not available in this browser. Switch to List view above.</div>';
+    return null;
   }
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0xf8fafc, 26, 62);
+  scene.fog = new THREE.Fog(0xf8fafc, 30, 68);
 
-  const width = mount.clientWidth || 800;
+  const width = mount.clientWidth || 960;
   const height = mount.clientHeight || 460;
-
-  const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 120);
+  const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 120);
 
   renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -145,11 +270,10 @@ function initCV3D() {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   mount.appendChild(renderer.domElement);
 
-  // Studio Lighting
-  const ambient = new THREE.AmbientLight(0xffffff, 0.85);
+  const ambient = new THREE.AmbientLight(0xffffff, 0.88);
   scene.add(ambient);
 
-  const keyLight = new THREE.DirectionalLight(0xffffff, 0.85);
+  const keyLight = new THREE.DirectionalLight(0xffffff, 0.8);
   keyLight.position.set(10, 22, 16);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.width = 1024;
@@ -167,7 +291,6 @@ function initCV3D() {
   fillLight.position.set(-14, 10, -10);
   scene.add(fillLight);
 
-  // Subtle translucent base floor
   const floorGeo = new THREE.PlaneGeometry(WORLD_WIDTH + 6, 12);
   const floorMat = new THREE.ShadowMaterial({ opacity: 0.08 });
   const floor = new THREE.Mesh(floorGeo, floorMat);
@@ -176,11 +299,7 @@ function initCV3D() {
   floor.receiveShadow = true;
   scene.add(floor);
 
-  // Track shelves + subtle track labels
-  const trackMap = {};
   TRACKS.forEach((t) => {
-    trackMap[t.id] = t;
-
     const shelfGeo = new THREE.PlaneGeometry(WORLD_WIDTH + 1.2, 2.05);
     const shelfMat = new THREE.MeshBasicMaterial({
       color: t.color,
@@ -193,7 +312,6 @@ function initCV3D() {
     shelf.position.set(0, 0, t.z);
     scene.add(shelf);
 
-    // Subtle front edge line
     const linePts = [
       new THREE.Vector3(-WORLD_WIDTH / 2 - 0.6, 0.01, t.z + 1.02),
       new THREE.Vector3(WORLD_WIDTH / 2 + 0.6, 0.01, t.z + 1.02)
@@ -202,7 +320,6 @@ function initCV3D() {
     const lineMat = new THREE.LineBasicMaterial({ color: t.color, transparent: true, opacity: 0.25 });
     scene.add(new THREE.Line(lineGeo, lineMat));
 
-    // Track label on left side
     const labelGeo = new THREE.PlaneGeometry(2.6, 0.65);
     const labelMat = new THREE.MeshBasicMaterial({
       map: makeTrackLabelTexture(t.label, t.hex),
@@ -215,7 +332,6 @@ function initCV3D() {
     scene.add(labelMesh);
   });
 
-  // Year grid lines + labels along front rail
   for (let yr = 2006; yr <= 2026; yr += 2) {
     const x = yearToX(yr);
     const gridPts = [
@@ -242,8 +358,7 @@ function initCV3D() {
     scene.add(yrMesh);
   }
 
-  // Ambient floating data points in background depth
-  const particleCount = 90;
+  const particleCount = 80;
   const pPositions = new Float32Array(particleCount * 3);
   for (let i = 0; i < particleCount; i++) {
     pPositions[i * 3] = (Math.random() - 0.5) * 38;
@@ -252,23 +367,17 @@ function initCV3D() {
   }
   const pGeo = new THREE.BufferGeometry();
   pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
-  const pMat = new THREE.PointsMaterial({
-    color: 0x94a3b8,
-    size: 0.09,
-    transparent: true,
-    opacity: 0.45
-  });
+  const pMat = new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.09, transparent: true, opacity: 0.4 });
   const particles = new THREE.Points(pGeo, pMat);
   scene.add(particles);
 
-  // Build 3D Career Bars
   const barMeshes = [];
   const laneSpacing = 0.48;
   const barDepth = 0.40;
   const barHeight = 0.34;
 
   ITEMS.forEach((item) => {
-    const track = trackMap[item.track];
+    const track = TRACK_MAP[item.track];
     const x1 = yearToX(item.start);
     const x2 = yearToX(item.end);
     const w = Math.max(x2 - x1 - 0.12, 0.58);
@@ -276,7 +385,6 @@ function initCV3D() {
     const cz = track.z - 0.65 + item.lane * laneSpacing;
 
     const geo = new THREE.BoxGeometry(w, barHeight, barDepth);
-
     const sideMat = new THREE.MeshStandardMaterial({
       color: track.color,
       roughness: 0.32,
@@ -285,14 +393,13 @@ function initCV3D() {
       opacity: 0.92
     });
     const topMat = new THREE.MeshStandardMaterial({
-      map: makeLabelTexture(item.label, track.hex),
+      map: makeLabelTexture(item.label, track.hex, w, barDepth),
       roughness: 0.35,
       metalness: 0.05,
       transparent: true,
       opacity: 0.96
     });
 
-    // BoxGeometry face order: +x, -x, +y (top), -y, +z, -z
     const mesh = new THREE.Mesh(geo, [sideMat, sideMat, topMat, sideMat, sideMat, sideMat]);
     mesh.position.set(cx, barHeight / 2 + 0.02, cz);
     mesh.castShadow = true;
@@ -301,7 +408,6 @@ function initCV3D() {
       item,
       track,
       baseY: barHeight / 2 + 0.02,
-      targetY: barHeight / 2 + 0.02,
       targetOpacity: 0.94,
       sideMat,
       topMat
@@ -311,13 +417,11 @@ function initCV3D() {
     barMeshes.push(mesh);
   });
 
-  // Smooth Camera Rig (spherical orbit around target)
-  const isMobileInit = width < 640;
   const defaultRig = {
-    target: new THREE.Vector3(isMobileInit ? 2.5 : 1.0, 0.3, 0.2),
-    theta: 0.22,
-    phi: 0.96,
-    radius: isMobileInit ? 27 : 22
+    target: new THREE.Vector3(0.5, 0.3, 0.2),
+    theta: 0.12,
+    phi: 0.86,
+    radius: 23.5
   };
 
   const camState = {
@@ -331,7 +435,6 @@ function initCV3D() {
     goalRadius: defaultRig.radius
   };
 
-  let activeTrackFilter = 'all';
   let selectedMesh = null;
   let hoveredMesh = null;
 
@@ -340,7 +443,7 @@ function initCV3D() {
       card.innerHTML =
         '<div class="cv3d-card-kicker">Interactive 3D Timeline · 2005–2026</div>' +
         '<div class="cv3d-card-title">Florian Teschner</div>' +
-        '<div class="cv3d-card-desc">Drag to orbit, scroll to zoom, or tap any 3D bar to explore eras and milestones.</div>';
+        '<div class="cv3d-card-desc">Drag to orbit, scroll to zoom, or click any bar to inspect details.</div>';
       return;
     }
     const linkHtml = item.url
@@ -357,77 +460,51 @@ function initCV3D() {
   updateCard(null, null);
 
   function applyTrackFilter(trackId) {
-    activeTrackFilter = trackId;
     barMeshes.forEach((m) => {
       const match = trackId === 'all' || m.userData.item.track === trackId;
-      m.userData.targetOpacity = match ? 0.95 : 0.15;
+      m.userData.targetOpacity = match ? 0.95 : 0.14;
     });
-
     if (trackId === 'all') {
       camState.goalTarget.copy(defaultRig.target);
       camState.goalTheta = defaultRig.theta;
       camState.goalPhi = defaultRig.phi;
-      camState.goalRadius = width < 640 ? 27 : 22;
+      camState.goalRadius = defaultRig.radius;
     } else {
-      const t = trackMap[trackId];
-      camState.goalTarget.set(2.0, 0.3, t.z);
-      camState.goalTheta = 0.14;
-      camState.goalPhi = 0.88;
-      camState.goalRadius = width < 640 ? 21 : 16.5;
+      const t = TRACK_MAP[trackId];
+      camState.goalTarget.set(1.5, 0.3, t.z);
+      camState.goalTheta = 0.08;
+      camState.goalPhi = 0.80;
+      camState.goalRadius = 17;
     }
   }
 
   function flyToEra(era) {
-    activeTrackFilter = 'all';
     barMeshes.forEach((m) => { m.userData.targetOpacity = 0.95; });
-    syncTrackButtons('all');
-
     if (era === 'early') {
       camState.goalTarget.set(yearToX(2009.5), 0.3, 0.2);
-      camState.goalTheta = -0.18;
-      camState.goalPhi = 0.92;
-      camState.goalRadius = width < 640 ? 20 : 16;
+      camState.goalTheta = -0.14;
+      camState.goalPhi = 0.84;
+      camState.goalRadius = 16.5;
     } else if (era === 'mid') {
       camState.goalTarget.set(yearToX(2016.5), 0.3, 0.2);
-      camState.goalTheta = 0.10;
-      camState.goalPhi = 0.92;
-      camState.goalRadius = width < 640 ? 20 : 16;
+      camState.goalTheta = 0.08;
+      camState.goalPhi = 0.84;
+      camState.goalRadius = 16.5;
     } else if (era === 'recent') {
-      camState.goalTarget.set(yearToX(2023.5), 0.3, 0.5);
-      camState.goalTheta = 0.28;
-      camState.goalPhi = 0.88;
-      camState.goalRadius = width < 640 ? 19 : 15;
+      camState.goalTarget.set(yearToX(2023.5), 0.3, 0.4);
+      camState.goalTheta = 0.18;
+      camState.goalPhi = 0.80;
+      camState.goalRadius = 15.5;
     } else {
       camState.goalTarget.copy(defaultRig.target);
       camState.goalTheta = defaultRig.theta;
       camState.goalPhi = defaultRig.phi;
-      camState.goalRadius = width < 640 ? 27 : 22;
+      camState.goalRadius = defaultRig.radius;
       selectedMesh = null;
       updateCard(null, null);
     }
   }
 
-  function syncTrackButtons(id) {
-    document.querySelectorAll('[data-cv3d-track]').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.getAttribute('data-cv3d-track') === id);
-    });
-  }
-
-  document.querySelectorAll('[data-cv3d-track]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-cv3d-track');
-      syncTrackButtons(id);
-      applyTrackFilter(id);
-    });
-  });
-
-  document.querySelectorAll('[data-cv3d-era]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      flyToEra(btn.getAttribute('data-cv3d-era'));
-    });
-  });
-
-  // Pointer Orbit + Raycasting (works for Mouse & Touch)
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   const dom = renderer.domElement;
@@ -438,14 +515,10 @@ function initCV3D() {
   let prevY = 0;
   let pinchDist = 0;
 
-  function setPointerFromEvent(clientX, clientY) {
+  function pickMesh(clientX, clientY) {
     const rect = dom.getBoundingClientRect();
     pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
     pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
-  }
-
-  function pickMesh(clientX, clientY) {
-    setPointerFromEvent(clientX, clientY);
     raycaster.setFromCamera(pointer, camera);
     const hits = raycaster.intersectObjects(barMeshes, false);
     if (!hits.length) return null;
@@ -471,11 +544,8 @@ function initCV3D() {
       prevX = e.clientX;
       prevY = e.clientY;
 
-      // Drag horizontally pans along timeline if shift/mostly horizontal, or orbits smoothly
-      camState.goalTheta -= dx * 0.0055;
-      camState.goalTheta = Math.max(-1.05, Math.min(1.05, camState.goalTheta));
-      camState.goalPhi -= dy * 0.0045;
-      camState.goalPhi = Math.max(0.42, Math.min(1.32, camState.goalPhi));
+      camState.goalTheta = Math.max(-0.95, Math.min(0.95, camState.goalTheta - dx * 0.005));
+      camState.goalPhi = Math.max(0.38, Math.min(1.25, camState.goalPhi - dy * 0.0045));
       return;
     }
 
@@ -502,7 +572,7 @@ function initCV3D() {
         selectedMesh = hit;
         updateCard(hit.userData.item, hit.userData.track);
         camState.goalTarget.set(hit.position.x, 0.3, hit.position.z);
-        camState.goalRadius = Math.min(camState.goalRadius, width < 640 ? 18 : 14.5);
+        camState.goalRadius = Math.min(camState.goalRadius, 15);
       } else {
         selectedMesh = null;
         updateCard(null, null);
@@ -512,11 +582,9 @@ function initCV3D() {
 
   dom.addEventListener('wheel', (e) => {
     e.preventDefault();
-    camState.goalRadius += e.deltaY * 0.015;
-    camState.goalRadius = Math.max(9, Math.min(34, camState.goalRadius));
+    camState.goalRadius = Math.max(9, Math.min(34, camState.goalRadius + e.deltaY * 0.015));
   }, { passive: false });
 
-  // Touch pinch-to-zoom support
   dom.addEventListener('touchstart', (e) => {
     if (e.touches.length === 2) {
       isDragging = false;
@@ -534,15 +602,13 @@ function initCV3D() {
         e.touches[0].clientY - e.touches[1].clientY
       );
       if (pinchDist > 0) {
-        camState.goalRadius += (pinchDist - d) * 0.05;
-        camState.goalRadius = Math.max(9, Math.min(34, camState.goalRadius));
+        camState.goalRadius = Math.max(9, Math.min(34, camState.goalRadius + (pinchDist - d) * 0.05));
       }
       pinchDist = d;
     }
   }, { passive: true });
 
-  // Resize handling
-  function handleResize() {
+  function resize() {
     const w = mount.clientWidth;
     const h = mount.clientHeight;
     if (!w || !h) return;
@@ -550,18 +616,16 @@ function initCV3D() {
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
   }
-  window.addEventListener('resize', handleResize);
+  window.addEventListener('resize', resize);
 
-  // Animation loop
   const clock = new THREE.Clock();
   function animate() {
     requestAnimationFrame(animate);
+    if (mount.offsetParent === null) return;
     const t = clock.getElapsedTime();
 
-    // Gentle particle drift
     particles.rotation.y = t * 0.015;
 
-    // Smooth camera damping
     camState.target.lerp(camState.goalTarget, 0.08);
     camState.theta += (camState.goalTheta - camState.theta) * 0.08;
     camState.phi += (camState.goalPhi - camState.phi) * 0.08;
@@ -575,7 +639,6 @@ function initCV3D() {
     );
     camera.lookAt(camState.target);
 
-    // Smooth bar lift + emissive highlight
     for (let i = 0; i < barMeshes.length; i++) {
       const m = barMeshes[i];
       const u = m.userData;
@@ -595,10 +658,12 @@ function initCV3D() {
     renderer.render(scene, camera);
   }
   animate();
+
+  return { applyTrackFilter, flyToEra, resize };
 }
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initCV3D);
+  document.addEventListener('DOMContentLoaded', initCV);
 } else {
-  initCV3D();
+  initCV();
 }
