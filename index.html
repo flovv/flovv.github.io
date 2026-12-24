@@ -3,19 +3,26 @@ layout: default
 description: Florian Teschner — Marketing Science, AdTech measurement, attribution, experimentation, and open-core Python tools for analysts and AI agents.
 ---
 
-<div class="posts">
-  {% for post in site.posts %}
-    <article class="post">
-      <div class="date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %d, %Y" }}</time></div>
-      <h2><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h2>
-      
-<!--
-      <div class="entry">
-        {{ post.excerpt }}
-      </div>
+<section class="home-intro">
+  <img class="home-portrait" src="{{ site.avatar }}" alt="{{ site.name }}" />
+  <p class="home-bio">
+    Data scientist at <a href="https://havasmedianetwork.com/our-services/csa/">Havas Media / CSA</a> in Germany. I write on marketing science, attribution, experimentation, and AI evaluation (<a href="https://havasmedia.de/hqai/#benchmark">HAI-Q</a>), and build <a href="{{ site.baseurl }}/software/">open-core Python tools</a> for analysts and coding agents.
+  </p>
+</section>
 
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
--->
-    </article>
-  {% endfor %}
-</div>
+{% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in posts_by_year %}
+  <section class="year-group">
+    <h2 class="year-heading{% if forloop.first %} is-current{% endif %}">{{ year.name }}</h2>
+    <ul class="post-index">
+      {% for post in year.items %}
+        <li class="post-index-item">
+          <a href="{{ site.baseurl }}{{ post.url }}">
+            <time class="post-index-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d" }}</time>
+            <span class="post-index-title">{{ post.title }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endfor %}

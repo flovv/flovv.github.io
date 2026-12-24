@@ -1,25 +1,35 @@
-
 //
-// VARIABLES
+// VARIABLES — Swiss / Dieter Rams Design System
 //
 
-// Colors
-$blue: #4183C4;
+// Accent
+$accent: #1D4ED8;
+$blue: $accent;
 
-// Grays
-$black: #000;
-$darkerGray: #222;
-$darkGray: #333;
-$gray: #666;
-$lightGray: #eee;
-$white: #fff;
+// Neutrals
+$bg: #FFFFFF;
+$surface: #F7F7F5;
+$ink: #141413;
+$prose: #2C2C2A;
+$muted: #6B6B68;
+$rule: #E6E6E2;
 
-// Font stacks
-$helvetica: Helvetica, Arial, sans-serif;
-$helveticaNeue: "Helvetica Neue", Helvetica, Arial, sans-serif;
+// Legacy aliases kept for compatibility with _highlights.scss
+$black: $ink;
+$darkerGray: $ink;
+$darkGray: $prose;
+$gray: $muted;
+$lightGray: $rule;
+$white: $bg;
+
+// Typography
+$sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+$mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+$helvetica: $sans;
+$helveticaNeue: $sans;
 $georgia: Georgia, serif;
 
-// Mobile breakpoints
+// Mobile breakpoint
 @mixin mobile {
   @media screen and (max-width: 640px) {
     @content;

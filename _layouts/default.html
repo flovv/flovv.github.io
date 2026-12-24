@@ -3,51 +3,52 @@
   <head>
     <title>{% if page.title %}{{ page.title }} – {{ site.name }}{% else %}{{ site.name }} – {{ site.description }}{% endif %}</title>
 
-	  <!-- Google Tag Manager -->
-		<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-		'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-		})(window,document,'script','dataLayer','GTM-NSQTJ55');</script>
-	<!-- End Google Tag Manager -->
-	  
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-NSQTJ55');</script>
+    <!-- End Google Tag Manager -->
+
     {% include meta.html %}
     {% include structured-data.html %}
 
     <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
     <link rel="alternate" type="application/rss+xml" title="{{ site.name }} - {{ site.description }}" href="{{ site.baseurl }}/feed.xml" />
-
-	<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?">
-	
-    <!-- Created with Jekyll Now - http://github.com/barryclark/jekyll-now -->
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?" />
   </head>
 
   <body>
-	  <!-- Google Tag Manager (noscript) -->
-		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NSQTJ55"
-		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-	  <!-- End Google Tag Manager (noscript) -->
-	  
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NSQTJ55"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
     <div class="wrapper-masthead">
       <div class="container">
-        <header class="masthead clearfix">
-          <a href="{{ site.baseurl }}/" class="site-avatar"><img src="{{ site.avatar }}" alt="{{ site.name }}" /></a>
+        <header class="masthead">
+          <a href="{{ site.baseurl }}/" class="site-brand">
+            {% unless page.url == '/' %}
+            <img class="site-avatar-mini" src="{{ site.avatar }}" alt="{{ site.name }}" />
+            {% endunless %}
+            <span class="site-brand-text">
+              {% if page.url == '/' %}
+              <h1 class="site-name">{{ site.name }}</h1>
+              {% else %}
+              <span class="site-name">{{ site.name }}</span>
+              {% endif %}
+              <span class="site-sep" aria-hidden="true">/</span>
+              <span class="site-description">{{ site.description }}</span>
+            </span>
+          </a>
 
-          <div class="site-info">
-            {% if page.url == '/' %}
-            <h1 class="site-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></h1>
-            {% else %}
-            <p class="site-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></p>
-            {% endif %}
-            <p class="site-description">{{ site.description }}</p>
-          </div>
-
-          <nav>
-            <a href="{{ site.baseurl }}/">Blog</a>
-            <a href="{{ site.baseurl }}/software">Software</a>
-            <a href="{{ site.baseurl }}/research">Research</a>
-            <a href="{{ site.baseurl }}/projects">Projects</a>
-            <a href="{{ site.baseurl }}/about">About</a>
+          <nav aria-label="Primary">
+            <a href="{{ site.baseurl }}/"{% if page.url == '/' or page.layout == 'post' %} class="is-active"{% endif %}>Blog</a>
+            <a href="{{ site.baseurl }}/software/"{% if page.url contains '/software' %} class="is-active"{% endif %}>Software</a>
+            <a href="{{ site.baseurl }}/research/"{% if page.url contains '/research' %} class="is-active"{% endif %}>Research</a>
+            <a href="{{ site.baseurl }}/projects/"{% if page.url contains '/projects' %} class="is-active"{% endif %}>Projects</a>
+            <a href="{{ site.baseurl }}/about/"{% if page.url contains '/about' %} class="is-active"{% endif %}>About</a>
           </nav>
         </header>
       </div>
@@ -59,8 +60,13 @@
 
     <div class="wrapper-footer">
       <div class="container">
-        <footer class="footer">
-          {% include svg-icons.html %}
+        <footer>
+          <span>{{ site.name }}</span>
+          <div class="footer-links">
+            {% if site.footer-links.email %}<a href="mailto:{{ site.footer-links.email }}">Email</a>{% endif %}
+            {% if site.footer-links.github %}<a href="https://github.com/{{ site.footer-links.github }}">GitHub</a>{% endif %}
+            <a href="{{ site.baseurl }}/feed.xml">RSS</a>
+          </div>
         </footer>
       </div>
     </div>
