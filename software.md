@@ -122,7 +122,7 @@ Each package is designed for both analysts and AI coding agents (Claude Code, Cu
     </p>
     <ul class="pkg-tiers">
       <li><strong>Open-Core (<code>amz-adlift</code>, MIT):</strong> Multi-format Seller Central CSV/XLSX parsers, organic vs. paid order isolation, 4-quadrant keyword diagnostics, iROAS/LTV checks, 2026 listing linter, and HTML/PDF reports.</li>
-      <li><strong>Pro (<code>amz-adlift-pro</code>, Commercial):</strong> Rank elasticity modeling, 21-day bid-cut simulations, weekly budget reallocation, and upload-ready Amazon Ads Bulk Operations <code>.xlsx</code> bid updates.</li>
+      <li><strong>Pro (<code>amz-adlift-pro</code>, Commercial):</strong> Zero-shot branded cannibalization &amp; <code>iTACoS</code> PFN (ONNX CPU), rank elasticity modeling, 21-day bid-cut simulations, weekly budget reallocation, and upload-ready Amazon Ads Bulk Operations <code>.xlsx</code> bid updates.</li>
     </ul>
     <div class="pkg-cmd">
       pip install amz-adlift<br>
