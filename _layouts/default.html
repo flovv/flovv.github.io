@@ -47,7 +47,7 @@
             <a href="{{ site.baseurl }}/"{% if page.url == '/' or page.layout == 'post' %} class="is-active"{% endif %}>Blog</a>
             <a href="{{ site.baseurl }}/software/"{% if page.url contains '/software' %} class="is-active"{% endif %}>Software</a>
             <a href="{{ site.baseurl }}/research/"{% if page.url contains '/research' %} class="is-active"{% endif %}>Research</a>
-            <a href="{{ site.baseurl }}/projects/"{% if page.url contains '/projects' %} class="is-active"{% endif %}>Projects</a>
+            <a href="{{ site.baseurl }}/projects/"{% if page.url contains '/projects' or page.url contains '/llm-for-media' %} class="is-active"{% endif %}>Projects</a>
             <a href="{{ site.baseurl }}/about/"{% if page.url contains '/about' %} class="is-active"{% endif %}>About</a>
           </nav>
         </header>

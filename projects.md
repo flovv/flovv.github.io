@@ -2,8 +2,22 @@
 layout: page
 title: Projects
 permalink: /projects/
-description: Previous projects by Florian Teschner including the Data-driven Advertising book, R image recognition packages (RoogleVision, Roxford), and prediction markets.
+description: Projects by Florian Teschner including LLM for Media (HAI-Q & B4P Bench), the Data-driven Advertising book, R image recognition packages, and prediction markets.
 ---
+
+<div class="project-item">
+  <img class="project-thumb" src="{{ site.baseurl }}/images/llm-for-media-thumb.svg" alt="LLM for Media benchmark results overview" />
+  <div class="project-body">
+    <h3><a href="{{ site.baseurl }}/llm-for-media/">LLM for Media (HAI-Q &amp; B4P Bench)</a></h3>
+    <p>Empirical benchmarks evaluating LLMs on German media planning (HAI-Q, 35 tasks) and weighted <em>best for planning</em> single-source market research (B4P Bench, 60 tasks across No Thinking, High Thinking, and Live Web Search).</p>
+    <div class="pkg-links">
+      <a href="{{ site.baseurl }}/llm-for-media/">Benchmark Hub</a>
+      <a href="https://havasmedia.de/hqai/#benchmark">HAI-Q Live</a>
+      <a href="{{ site.baseurl }}/digital-twins-and-b4p-bench/">B4P Bench Post</a>
+      <a href="{{ site.baseurl }}/llm-media-evals-in-r/">R Evals Post</a>
+    </div>
+  </div>
+</div>
 
 <div class="project-item">
   <img class="project-thumb" src="{{ site.baseurl }}/images/targeting_Daten_eng.PNG" alt="Data-driven Advertising book cover" />

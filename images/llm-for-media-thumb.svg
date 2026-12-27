@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 84" width="112" height="84" role="img" aria-label="LLM for Media benchmark chart">
+  <rect width="112" height="84" fill="#F7F7F5"/>
+  <line x1="12" y1="20" x2="100" y2="20" stroke="#E6E6E2" stroke-width="1"/>
+  <text x="12" y="15" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="7" font-weight="600" fill="#6B6B68" letter-spacing="0.6">LLM EVALS</text>
+
+  <text x="12" y="34" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="7" font-weight="600" fill="#141413">B4P</text>
+  <rect x="34" y="28" width="46" height="6" rx="1" fill="#1D4ED8"/>
+  <text x="84" y="34" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="6.5" fill="#6B6B68">65%</text>
+
+  <text x="12" y="49" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="7" font-weight="600" fill="#141413">HAI-Q</text>
+  <rect x="34" y="43" width="32" height="6" rx="1" fill="#141413"/>
+  <text x="70" y="49" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="6.5" fill="#6B6B68">46%</text>
+
+  <text x="12" y="64" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="7" font-weight="600" fill="#6B6B68">WEB</text>
+  <rect x="34" y="58" width="40" height="6" rx="1" fill="#A8A8A3"/>
+  <text x="78" y="64" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="6.5" fill="#6B6B68">57%</text>
+
+  <line x1="12" y1="73" x2="100" y2="73" stroke="#E6E6E2" stroke-width="1"/>
+</svg>
