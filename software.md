@@ -137,6 +137,29 @@ Each package is designed for both analysts and AI coding agents (Claude Code, Cu
     </div>
   </div>
 
+  <div class="pkg-item">
+    <div class="pkg-header">
+      <h3>EGEO</h3>
+      <span class="pkg-subtitle">Agentic Commerce GEO &amp; Persona &times; Spec Pre-Testing</span>
+    </div>
+    <p class="pkg-desc">
+      Tests and improves how AI shopping assistants (ChatGPT, Amazon Rufus, Claude, Gemini) rank your products locally before rewriting pages or committing inventory. Includes CLI, Python library, and MCP server (<code>egeo-mcp</code>).
+    </p>
+    <ul class="pkg-tiers">
+      <li><strong>Open-Source (<code>egeo</code>, MIT):</strong> Position-debiased multi-LLM rank evaluation (<code>egeo evaluate</code>), Persona &times; Spec virtual pre-test heatmaps (<code>egeo pretest</code>), query-blind copy optimization with strict Fact-Guard (<code>egeo optimize</code> / <code>audit-facts</code>), BM25 retrieval readiness &amp; Schema.org JSON-LD export (<code>egeo readiness</code>), plus Shopify &amp; Google Merchant Center feed import.</li>
+    </ul>
+    <div class="pkg-cmd">
+      pip install git+https://github.com/flovv/egeo.git<br>
+      egeo init-demo --out ./demo &amp;&amp; egeo pretest --dataset ./demo --provider mock
+    </div>
+    <div class="pkg-links">
+      <a href="https://github.com/flovv/egeo">GitHub</a>
+      <a href="https://github.com/flovv/egeo/blob/main/docs/index.md">Documentation</a>
+      <a href="https://github.com/flovv/egeo/blob/main/docs/guide/mcp-integration.md">MCP Setup</a>
+      <a href="{{ site.baseurl }}/agentic-commerce-winner-takes-all-and-virtual-pretesting/">Blog Post</a>
+    </div>
+  </div>
+
 </div>
 
 <div class="licensing-box">
